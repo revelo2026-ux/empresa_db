@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Panel de Control</h1>
+            <p class="subtitle">Resumen de entidades relacionales (1:1, 1:N y N:M)</p>
+        </div>
+        <a th:href="@{/reportes/pdf}" class="btn btn-primary">Descargar Reporte PDF</a>
+    </div>
+
+    <section class="grid-cards">
+        <a th:href="@{/departamentos}" class="stat-card">
+            <div class="stat-label">Departamentos</div>
+            <div class="stat-value" th:text="${totalDepartamentos}">0</div>
+            <div class="stat-meta">1:N con Empleados →</div>
+        </a>
+        <a th:href="@{/empleados}" class="stat-card">
+            <div class="stat-label">Empleados</div>
+            <div class="stat-value" th:text="${totalEmpleados}">0</div>
+            <div class="stat-meta">Eje central del modelo →</div>
+        </a>
+        <a th:href="@{/contratos}" class="stat-card">
+            <div class="stat-label">Contratos</div>
+            <div class="stat-value" th:text="${totalContratos}">0</div>
+            <div class="stat-meta">1:1 con Empleado →</div>
+        </a>
+        <a th:href="@{/proyectos}" class="stat-card">
+            <div class="stat-label">Proyectos</div>
+            <div class="stat-value" th:text="${totalProyectos}">0</div>
+            <div class="stat-meta">N:M con Empleados →</div>
+        </a>
+    </section>
+
+    <section class="card table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Empleado</th>
+                <th>Departamento (1:N)</th>
+                <th>Contrato / Cargo (1:1)</th>
+                <th class="text-right">Salario</th>
+                <th>Proyectos (N:M)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="e : ${empleados}">
+                <td th:text="${e.nombreCompleto}"></td>
+                <td th:text="${e.departamento != null ? e.departamento.nombre : 'Sin asignar'}"></td>
+                <td th:text="${e.contrato != null ? e.contrato.cargo + ' (' + e.contrato.tipoContrato + ')' : 'Sin contrato'}"></td>
+                <td class="text-right" th:text="${e.contrato != null ? '$' + e.contrato.salario : '—'}"></td>
+                <td>
+                    <span class="muted" th:if="${#sets.isEmpty(e.proyectos)}">Sin proyectos</span>
+                    <span class="badge" th:each="p : ${e.proyectos}" th:text="${p.nombre}"></span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(empleados)}">
+                <td colspan="5" class="muted">No hay empleados registrados.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

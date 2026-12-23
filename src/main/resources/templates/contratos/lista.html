@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Contratos')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Contratos</h1>
+            <p class="subtitle">Relación 1:1 con Empleado</p>
+        </div>
+        <a th:href="@{/contratos/nuevo}" class="btn btn-primary">+ Nuevo Contrato</a>
+    </div>
+
+    <div class="card table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Empleado</th>
+                <th>Cargo</th>
+                <th>Tipo</th>
+                <th class="text-right">Salario</th>
+                <th>Fecha Ingreso</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${contratos}">
+                <td th:text="${c.id}"></td>
+                <td th:text="${c.empleado != null ? c.empleado.nombreCompleto : 'Sin asignar'}"></td>
+                <td th:text="${c.cargo}"></td>
+                <td th:text="${c.tipoContrato}"></td>
+                <td class="text-right" th:text="${'$' + c.salario}"></td>
+                <td th:text="${c.fechaIngreso}"></td>
+                <td>
+                    <div class="actions">
+                        <a th:href="@{/contratos/editar/{id}(id=${c.id})}" class="btn btn-secondary btn-sm">Editar</a>
+                        <a th:href="@{/contratos/eliminar/{id}(id=${c.id})}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Eliminar este contrato?');">Eliminar</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

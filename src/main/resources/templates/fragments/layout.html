@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Gestión de Proyectos</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<header class="navbar" th:fragment="navbar">
+    <div class="navbar-inner">
+        <a th:href="@{/}" class="brand">Gestión de Talento y Proyectos</a>
+        <ul class="nav-links">
+            <li><a th:href="@{/}">Inicio</a></li>
+            <li><a th:href="@{/departamentos}">Departamentos</a></li>
+            <li><a th:href="@{/empleados}">Empleados</a></li>
+            <li><a th:href="@{/contratos}">Contratos</a></li>
+            <li><a th:href="@{/proyectos}">Proyectos</a></li>
+            <li><a th:href="@{/reportes/pdf}" class="btn-pdf">Reporte PDF</a></li>
+        </ul>
+    </div>
+</header>
+
+<footer class="footer" th:fragment="footer">
+    Spring Boot + JPA + MySQL + Thymeleaf + OpenPDF
+</footer>
+
+</body>
+</html>

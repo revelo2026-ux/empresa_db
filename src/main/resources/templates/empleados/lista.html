@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Empleados')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Empleados</h1>
+            <p class="subtitle">Relación con Departamento (1:N), Contrato (1:1) y Proyectos (N:M)</p>
+        </div>
+        <a th:href="@{/empleados/nuevo}" class="btn btn-primary">+ Nuevo Empleado</a>
+    </div>
+
+    <div class="card table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Completo</th>
+                <th>Correo</th>
+                <th>Departamento</th>
+                <th>Cargo</th>
+                <th>Proyectos</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="e : ${empleados}">
+                <td th:text="${e.id}"></td>
+                <td th:text="${e.nombreCompleto}"></td>
+                <td th:text="${e.correo}"></td>
+                <td th:text="${e.departamento != null ? e.departamento.nombre : 'Sin asignar'}"></td>
+                <td th:text="${e.contrato != null ? e.contrato.cargo : 'Sin contrato'}"></td>
+                <td>
+                    <span class="muted" th:if="${#sets.isEmpty(e.proyectos)}">Ninguno</span>
+                    <span class="badge" th:each="p : ${e.proyectos}" th:text="${p.nombre}"></span>
+                </td>
+                <td>
+                    <div class="actions">
+                        <a th:href="@{/empleados/editar/{id}(id=${e.id})}" class="btn btn-secondary btn-sm">Editar</a>
+                        <a th:href="@{/empleados/eliminar/{id}(id=${e.id})}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Eliminar este empleado?');">Eliminar</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Departamentos')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Departamentos</h1>
+            <p class="subtitle">Relación 1:N con Empleados</p>
+        </div>
+        <a th:href="@{/departamentos/nuevo}" class="btn btn-primary">+ Nuevo Departamento</a>
+    </div>
+
+    <div class="card table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Ubicación</th>
+                <th class="text-right">Empleados</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="d : ${departamentos}">
+                <td th:text="${d.id}"></td>
+                <td th:text="${d.nombre}"></td>
+                <td th:text="${d.descripcion}"></td>
+                <td th:text="${d.ubicacion}"></td>
+                <td class="text-right" th:text="${#lists.size(d.empleados)}"></td>
+                <td>
+                    <div class="actions">
+                        <a th:href="@{/departamentos/editar/{id}(id=${d.id})}" class="btn btn-secondary btn-sm">Editar</a>
+                        <a th:href="@{/departamentos/eliminar/{id}(id=${d.id})}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Eliminar este departamento?');">Eliminar</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

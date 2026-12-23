@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Formulario Contrato')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <h1 th:text="${contrato.id == null ? 'Nuevo Contrato' : 'Editar Contrato'}"></h1>
+    </div>
+
+    <div class="card form-card">
+        <form th:action="@{/contratos/guardar}" th:object="${contrato}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="form-group">
+                <label for="empleadoId">Empleado (1:1)</label>
+                <select id="empleadoId" name="empleadoId">
+                    <option value="">-- Sin asignar --</option>
+                    <option th:each="e : ${empleados}"
+                            th:value="${e.id}"
+                            th:text="${e.nombreCompleto}"
+                            th:selected="${contrato.empleado != null and contrato.empleado.id == e.id}">
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="cargo">Cargo *</label>
+                <input type="text" id="cargo" th:field="*{cargo}" required>
+                <span class="error" th:if="${#fields.hasErrors('cargo')}" th:errors="*{cargo}"></span>
+            </div>
+            <div class="form-group">
+                <label for="tipoContrato">Tipo de Contrato *</label>
+                <select id="tipoContrato" th:field="*{tipoContrato}" required>
+                    <option value="Indefinido">Indefinido</option>
+                    <option value="Temporal">Temporal</option>
+                    <option value="Por Proyecto">Por Proyecto</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="salario">Salario ($) *</label>
+                <input type="number" id="salario" step="0.01" min="0.01" th:field="*{salario}" required>
+                <span class="error" th:if="${#fields.hasErrors('salario')}" th:errors="*{salario}"></span>
+            </div>
+            <div class="form-group">
+                <label for="fechaIngreso">Fecha de Ingreso *</label>
+                <input type="date" id="fechaIngreso" th:field="*{fechaIngreso}" required>
+                <span class="error" th:if="${#fields.hasErrors('fechaIngreso')}" th:errors="*{fechaIngreso}"></span>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <a th:href="@{/contratos}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
